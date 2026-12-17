@@ -1,13 +1,10 @@
-# Use Nginx for static website
+# Use an unprivileged Nginx image
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine
 
-FROM docker.io/library/nginx:alpine
+# Copy portfolio files
+COPY --chown=101:101 . /usr/share/nginx/html
 
- 
+# Run as a non-root user
+USER 101
 
-# Copy all site files into Nginx default web directory
-
-COPY . /usr/share/nginx/html
-
- 
-
-EXPOSE 80
+EXPOSE 8080
